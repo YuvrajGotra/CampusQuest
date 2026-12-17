@@ -1,0 +1,259 @@
+@layer components {
+  .retro-skeleton {
+    --tone: var(--muted);
+    display: block;
+    max-width: 100%;
+    background-color: color-mix(in srgb, var(--tone) 22%, var(--card));
+    box-shadow: inset 0 -3px color-mix(in srgb, var(--tone) 12%, transparent);
+  }
+
+  .skeleton-line {
+    height: 0.75rem;
+  }
+
+  .skeleton-badge {
+    --tone: var(--accent, var(--gold-xp));
+    width: 4rem;
+    height: 1.375rem;
+    background-color: color-mix(in srgb, var(--tone) 38%, var(--card));
+    clip-path: polygon(
+      4px 0,
+      calc(100% - 4px) 0,
+      calc(100% - 4px) 4px,
+      100% 4px,
+      100% calc(100% - 4px),
+      calc(100% - 4px) calc(100% - 4px),
+      calc(100% - 4px) 100%,
+      4px 100%,
+      4px calc(100% - 4px),
+      0 calc(100% - 4px),
+      0 4px,
+      4px 4px
+    );
+  }
+
+  .skeleton-avatar,
+  .skeleton-box {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    width: 3rem;
+    --tone: var(--accent, var(--muted));
+    border: 2px solid color-mix(in srgb, var(--tone) 40%, transparent);
+  }
+
+  .retro-skeleton > svg {
+    width: min(50%, 2rem);
+    height: auto;
+    color: color-mix(in srgb, var(--tone) 35%, var(--ink));
+    opacity: 0.45;
+  }
+
+  .skeleton-avatar {
+    width: 5rem;
+  }
+
+  .map-skeleton {
+    --land: color-mix(in srgb, #66c37e 30%, var(--card));
+    --water: color-mix(in srgb, #499be2 45%, var(--card));
+    min-height: 22.5rem;
+    background-color: color-mix(in srgb, var(--land) 48%, var(--card));
+  }
+
+  .map-skeleton > svg {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--pixel) 12%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 8px 8px;
+  }
+
+  .loading-dots {
+    width: 20px;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 8px);
+  }
+
+  .eats-skeleton {
+    --accent: #e28b4e;
+    --art: 4.5rem;
+    --gap: 1rem;
+    --inset: 0.75rem;
+    /* Keep three complete rows visible, including card borders and the last shadow. */
+    --row: calc(max(4.5rem, var(--art)) + 2 * var(--inset) + 6px);
+    gap: var(--gap);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+    grid-auto-rows: var(--row);
+    max-height: calc(3 * var(--row) + 2 * var(--gap) + 4px);
+    overflow-y: auto;
+    padding: 0 4px 4px 0;
+    scrollbar-color: var(--muted) var(--surface);
+    scrollbar-width: thin;
+  }
+
+  .eats-skeleton > .retro-card {
+    padding: var(--inset);
+  }
+
+  .eats-skeleton > .retro-card > svg {
+    opacity: 0.35;
+  }
+
+  .skeleton-place-art {
+    width: var(--art);
+  }
+
+  @media (width < 23rem) {
+    .eats-skeleton {
+      --art: 3rem;
+    }
+  }
+  @media (width >= 60rem) {
+    .eats-skeleton {
+      --art: 6rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .eats-skeleton {
+      --gap: 1.25rem;
+      --inset: 1rem;
+    }
+  }
+
+  .profile-skeleton {
+    --accent: #43af9f;
+  }
+
+  .skeleton-xp {
+    display: block;
+    aspect-ratio: auto;
+    height: 1.5rem;
+    border: 3px solid var(--pixel);
+    background-color: var(--surface);
+    padding: 3px;
+  }
+
+  .skeleton-xp::before {
+    content: '';
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: repeating-linear-gradient(90deg, var(--accent) 0 12px, transparent 12px 16px);
+    opacity: 0.6;
+  }
+
+  .skeleton-rank {
+    background: var(--surface);
+    border: 2px solid var(--pixel);
+    box-shadow: 2px 2px var(--shadow);
+  }
+
+  .leaderboard-skeleton > :nth-child(-n + 3) .skeleton-rank {
+    background: var(--medal, var(--sunlight));
+    color: var(--on-sunlight);
+  }
+
+  .leaderboard-skeleton > :nth-child(2) {
+    --medal: #bed2e8;
+  }
+  .leaderboard-skeleton > :nth-child(3) {
+    --medal: #f3a475;
+  }
+
+  .empty-state {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.875rem;
+    padding-block: 2rem;
+    text-align: center;
+  }
+
+  .empty-scene {
+    position: relative;
+    width: min(14rem, 100%);
+    height: 7.25rem;
+    display: grid;
+    place-items: end center;
+    margin-bottom: 0.625rem;
+    background: linear-gradient(to bottom, #93cf69 0 4px, #47875b 4px 8px, #966043 8px) center
+      bottom / 80% 12px no-repeat;
+    padding-bottom: 10px;
+  }
+
+  .empty-scene::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    width: 70%;
+    height: 4px;
+    background-color: #6d493b;
+  }
+
+  .empty-scene::before {
+    content: '';
+    position: absolute;
+    left: 16%;
+    top: 30%;
+    width: 4px;
+    height: 4px;
+    color: var(--gold-xp);
+    background: currentColor;
+    box-shadow:
+      0 4px,
+      0 -4px,
+      4px 0,
+      -4px 0,
+      16px -20px,
+      140px 8px,
+      140px 4px,
+      140px 12px,
+      136px 8px,
+      144px 8px,
+      120px -10px;
+  }
+
+  .empty-scene[data-view='leaderboard'] img {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .retro-skeleton {
+      background-image: linear-gradient(
+        110deg,
+        transparent 39%,
+        #ffffff20 39% 44%,
+        #ffffff55 44% 54%,
+        #ffffff20 54% 59%,
+        transparent 59%
+      );
+      background-repeat: no-repeat;
+      background-size: 250% 100%;
+      animation: skeleton-shimmer 1.6s steps(12, end) infinite;
+    }
+
+    .loading-dots {
+      animation: skeleton-dots 1.2s steps(3, end) infinite;
+    }
+  }
+
+  @keyframes skeleton-shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 0 0;
+    }
+  }
+  @keyframes skeleton-dots {
+    from {
+      clip-path: inset(0 80% 0 0);
+    }
+    to {
+      clip-path: inset(0 -40% 0 0);
+    }
+  }
+}
